@@ -1,0 +1,3 @@
+# The food log database lives here. Keep personal data out of git.
+*
+!.gitignore
