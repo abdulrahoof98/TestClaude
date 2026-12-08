@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haya Perfumes</title>
+<meta name="claude:search" content="A storefront website for Haya Perfumes offering three fragrances, Oud, Vivid and Luxury, in 30ml and 100ml bottles plus a gift pack. Visitors build an order, enter delivery details, pay by card or Google Pay, and receive a unique order number, or send an enquiry through a contact form. Styled with Arabic arches, eight-point star patterns, deep maroon, sand and gold.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <pattern id="stars" width="56" height="56" patternUnits="userSpaceOnUse">
+      <g fill="none" stroke="currentColor" stroke-width="1">
+        <rect x="14" y="14" width="28" height="28"/>
+        <rect x="14" y="14" width="28" height="28" transform="rotate(45 28 28)"/>
+        <circle cx="28" cy="28" r="5"/>
+        <path d="M0 0L14 14M56 0L42 14M0 56L14 42M56 56L42 42"/>
+      </g>
+    </pattern>
+    <symbol id="bottle" viewBox="0 0 120 220">
+      <rect x="44" y="6" width="32" height="30" rx="4" fill="#d9b06a"/>
+      <rect x="44" y="6" width="9" height="30" rx="3" fill="#f3dca6"/>
+      <rect x="50" y="36" width="20" height="16" fill="#b8893f"/>
+      <path d="M60 52 L108 96 L108 196 Q108 212 92 212 L28 212 Q12 212 12 196 L12 96 Z" fill="currentColor"/>
+      <path d="M60 52 L12 96 L12 196 Q12 212 28 212 L44 212 L44 100 Z" fill="#fff" opacity=".18"/>
+      <path d="M60 52 L108 96 L108 196 Q108 212 92 212 L80 212 L80 100 Z" fill="#000" opacity=".22"/>
+      <path d="M60 112 l10 10 -10 10 -10 -10z M60 104 l18 18 -18 18 -18 -18z" fill="none" stroke="#f3dca6" stroke-width="2"/>
+      <rect x="34" y="152" width="52" height="22" rx="2" fill="#f3e6cf" opacity=".9"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <a class="brand" href="#home" aria-label="Haya Perfumes home">
+    <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="22" height="22"/><rect x="9" y="9" width="22" height="22" transform="rotate(45 20 20)"/></g></svg>
+    <span>Haya <em>Perfumes</em></span>
+  </a>
+  <nav class="nav" aria-label="Main">
+    <a href="#collection">Collection</a>
+    <a href="#gift">Gift pack</a>
+    <a href="#order">Order</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <svg class="pat" aria-hidden="true"><rect width="100%" height="100%" fill="url(#stars)"/></svg>
+    <div class="hero-in">
+      <div class="hero-copy">
+        <p class="kicker">Attars &amp; eau de parfum, inspired by Arabia</p>
+        <h1>Haya Perfumes</h1>
+        <p class="lead">Three signature scents, blended in the tradition of the old souks: smoky oud, bright vivid florals and a rich golden luxury.</p>
+        <div class="cta">
+          <a class="btn gold" href="#order">Order now</a>
+          <a class="btn ghost" href="#collection">Explore the collection</a>
+        </div>
+        <p class="price-line">30ml <b>₹299</b> · 100ml <b>₹499</b> · Gift pack <b>₹200</b></p>
+      </div>
+      <div class="arches" aria-hidden="true">
+        <div class="arch a1"><svg viewBox="0 0 120 220"><use href="#bottle" style="color:#5b2a14"/></svg><span>Oud</span></div>
+        <div class="arch a2"><svg viewBox="0 0 120 220"><use href="#bottle" style="color:#b8324f"/></svg><span>Vivid</span></div>
+        <div class="arch a3"><svg viewBox="0 0 120 220"><use href="#bottle" style="color:#c8963e"/></svg><span>Luxury</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="collection">
+    <div class="wrap">
+      <h2>The collection</h2>
+      <p class="sub">Every fragrance is available in 30ml (₹299) and 100ml (₹499).</p>
+      <div class="cards" id="cards"></div>
+      <p class="note">Fragrance descriptions are sample text — edit them in script.js.</p>
+    </div>
+  </section>
+
+  <section class="band gift" id="gift">
+    <svg class="pat" aria-hidden="true"><rect width="100%" height="100%" fill="url(#stars)"/></svg>
+    <div class="wrap gift-in">
+      <div class="gift-pic" aria-hidden="true">
+        <svg viewBox="0 0 120 220"><use href="#bottle" style="color:#5b2a14"/></svg>
+        <svg viewBox="0 0 120 220"><use href="#bottle" style="color:#b8324f"/></svg>
+        <svg viewBox="0 0 120 220"><use href="#bottle" style="color:#c8963e"/></svg>
+      </div>
+      <div>
+        <h2>The Haya gift pack</h2>
+        <p>Can’t choose? Discover all three. 10ml each of Oud, Vivid and Luxury, boxed and ready to give.</p>
+        <p class="big">₹200</p>
+        <button class="btn gold" type="button" data-add-gift>Add gift pack to order</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="order">
+    <div class="wrap">
+      <h2>Place your order</h2>
+      <p class="sub">Fill in every field, choose how to pay, then confirm your order.</p>
+
+      <form id="orderForm" class="order" novalidate>
+        <fieldset class="panel">
+          <legend>1. Your items</legend>
+          <div class="add-row">
+            <label>Fragrance
+              <select id="pFrag"></select>
+            </label>
+            <label>Size
+              <select id="pSize">
+                <option value="30">30ml — ₹299</option>
+                <option value="100">100ml — ₹499</option>
+              </select>
+            </label>
+            <label>Qty
+              <input id="pQty" type="number" min="1" max="20" value="1" inputmode="numeric">
+            </label>
+            <button class="btn dark" type="button" id="addItem">Add</button>
+          </div>
+          <ul class="cart" id="cart"></ul>
+          <p class="err" data-err="cart"></p>
+          <div class="total"><span>Total</span><b id="total">₹0</b></div>
+        </fieldset>
+
+        <fieldset class="panel">
+          <legend>2. Delivery details</legend>
+          <div class="grid2">
+            <label>Full name<input id="cName" autocomplete="name" required></label>
+            <label>Phone number<input id="cPhone" type="tel" autocomplete="tel" inputmode="tel" placeholder="10-digit mobile number" required></label>
+            <label class="full">Email<input id="cEmail" type="email" autocomplete="email" required></label>
+            <label class="full">Delivery address<textarea id="cAddr" rows="3" autocomplete="street-address" required></textarea></label>
+            <label>City<input id="cCity" autocomplete="address-level2" required></label>
+            <label>PIN code<input id="cPin" inputmode="numeric" autocomplete="postal-code" maxlength="6" required></label>
+          </div>
+          <p class="err" data-err="details"></p>
+        </fieldset>
+
+        <fieldset class="panel">
+          <legend>3. Payment</legend>
+          <p class="oid">Your order number: <b id="orderId">—</b></p>
+          <div class="pay-opts" role="radiogroup" aria-label="Payment method">
+            <label class="pay"><input type="radio" name="pay" value="card">
+              <span><b>Debit / Credit card</b><small>Visa, Mastercard, RuPay</small></span>
+            </label>
+            <label class="pay"><input type="radio" name="pay" value="gpay">
+              <span><b>Google Pay (GPay)</b><small>Pay by UPI from the GPay app</small></span>
+            </label>
+          </div>
+          <div class="pay-box" id="payBox" hidden></div>
+          <label class="full ref" id="refWrap" hidden>Payment reference / UPI transaction ID
+            <input id="payRef" placeholder="e.g. 4321 0987 6543">
+          </label>
+          <p class="err" data-err="pay"></p>
+        </fieldset>
+
+        <label class="agree"><input type="checkbox" id="agree"> I have checked my items and details, and I understand there is no cash on delivery.</label>
+        <p class="err" data-err="agree"></p>
+
+        <button class="btn gold wide" type="submit" id="confirmBtn">Confirm order</button>
+        <div class="warn" role="note"><b>No cash on delivery.</b> All orders must be paid online by card or Google Pay before they are dispatched.</div>
+      </form>
+    </div>
+  </section>
+
+  <section class="band contact" id="contact">
+    <div class="wrap contact-in">
+      <div>
+        <h2>Contact us</h2>
+        <p>Questions about a fragrance, bulk orders or gifting? Send us an enquiry and we’ll get back to you.</p>
+        <p class="mail">Email: abdulrahoofudy98@gmail.com</p>
+      </div>
+      <form id="contactForm" class="panel" novalidate>
+        <label>Name<input id="qName" autocomplete="name" required></label>
+        <label>Phone number<input id="qPhone" type="tel" inputmode="tel" autocomplete="tel" required></label>
+        <label>Email ID<input id="qEmail" type="email" autocomplete="email" required></label>
+        <label>Message<textarea id="qMsg" rows="5" required></textarea></label>
+        <p class="err" data-err="contact"></p>
+        <button class="btn dark wide" type="submit">Send enquiry</button>
+        <p class="ok" id="contactOk" hidden></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <svg class="pat" aria-hidden="true"><rect width="100%" height="100%" fill="url(#stars)"/></svg>
+  <div class="wrap foot-in">
+    <p class="brand-f">Haya <em>Perfumes</em></p>
+    <p class="warn-f"><b>Please note:</b> No cash on delivery. Payment by debit/credit card or Google Pay only.</p>
+    <p class="small">© <span id="yr"></span> Haya Perfumes</p>
+  </div>
+</footer>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="sheet">
+    <svg width="56" height="56" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="22" height="22"/><rect x="9" y="9" width="22" height="22" transform="rotate(45 20 20)"/></g><path d="M14 20l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>
+    <h2 id="mTitle">Order confirmed</h2>
+    <p>Thank you, <b id="mName"></b>. Your order number is</p>
+    <p class="mid" id="mId"></p>
+    <ul class="msum" id="mSum"></ul>
+    <p id="mStatus" class="mstatus"></p>
+    <div class="mact" id="mAct"></div>
+    <button class="btn gold wide" type="button" id="mClose">Done</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
