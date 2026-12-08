@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sugar & Bloom | Handcrafted cakes</title>
+<meta name="description" content="Sugar & Bloom is a boutique bakery making handcrafted cakes for birthdays, weddings, anniversaries and ordinary Tuesdays.">
+<!-- Designed with the frontend-design skill: .claude/skills/frontend-design/SKILL.md -->
+<link rel="help" href=".claude/skills/frontend-design/SKILL.md" title="Design guidance used for this page (frontend-design skill)">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  :root {
+    --meringue: #FBF6F8;
+    --mulberry: #4B1C3F;
+    --mulberry-soft: #6E4463;
+    --rose: #F3C6D0;
+    --rose-deep: #D9809A;
+    --stem: #3E5A3C;
+    --pistachio: #B9CFA6;
+    --pistachio-pale: #E4EDDA;
+
+    --display: "Caprasimo", "Cooper Black", Georgia, serif;
+    --body: "Figtree", "Segoe UI", system-ui, sans-serif;
+
+    /* Type scale: 1.25 ratio from an 18px base */
+    --fs-sm: 0.889rem;
+    --fs-base: 1.125rem;
+    --fs-md: 1.406rem;
+    --fs-lg: 1.758rem;
+    --fs-xl: 2.747rem;
+    --fs-hero: clamp(3.6rem, 9vw, 7.5rem);
+
+    --wrap: 1180px;
+    --gutter: clamp(1.25rem, 4vw, 3rem);
+    --ease: cubic-bezier(.22, .9, .3, 1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--meringue);
+    color: var(--mulberry);
+    font-family: var(--body);
+    font-size: var(--fs-base);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; display: block; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.05; margin: 0; }
+  p { margin: 0; }
+  a { color: inherit; }
+
+  :focus-visible {
+    outline: 3px solid var(--stem);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  .wrap { width: min(100% - 2 * var(--gutter), var(--wrap)); margin-inline: auto; }
+  .skip {
+    position: absolute; left: -999px; top: 1rem;
+    background: var(--mulberry); color: var(--meringue); padding: .6rem 1rem; border-radius: 8px; z-index: 50;
+  }
+  .skip:focus { left: 1rem; }
+  [tabindex="-1"]:focus { outline: none; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+    font: 600 1rem/1 var(--body);
+    padding: 1rem 1.6rem;
+    border-radius: 999px;
+    border: 2px solid var(--mulberry);
+    background: var(--mulberry); color: var(--meringue);
+    text-decoration: none; cursor: pointer;
+    transition: background-color .2s, color .2s, transform .2s var(--ease);
+  }
+  .btn:hover { background: var(--stem); border-color: var(--stem); }
+  .btn:active { transform: scale(.97); }
+  .btn-ghost { background: transparent; color: var(--mulberry); }
+  .btn-ghost:hover { background: var(--mulberry); color: var(--meringue); border-color: var(--mulberry); }
+
+  /* ---------- Header ---------- */
+  .site-header { position: absolute; inset: 0 0 auto 0; z-index: 10; }
+  .site-header .wrap { display: flex; align-items: center; justify-content: space-between; padding-block: 1.4rem; }
+  .logo { font-family: var(--display); font-size: var(--fs-md); text-decoration: none; }
+  .nav { display: flex; align-items: center; gap: 1.8rem; }
+  .nav a:not(.btn) { text-decoration: none; font-weight: 500; }
+  .nav a:not(.btn):hover { text-decoration: underline; text-underline-offset: 4px; }
+  .nav .btn { padding: .7rem 1.2rem; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative;
+    min-height: min(100vh, 860px);
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    align-items: end;
+    overflow: hidden;
+  }
+  .hero-text {
+    position: relative; z-index: 2;
+    padding: 9rem 0 clamp(3rem, 8vh, 6rem) max(var(--gutter), calc((100vw - var(--wrap)) / 2));
+  }
+  .hero h1 {
+    font-size: var(--fs-hero);
+    letter-spacing: -0.02em;
+    line-height: .92;
+  }
+  .hero h1 span { display: block; }
+  .hero-tagline {
+    margin-top: 1.6rem;
+    font-size: var(--fs-md);
+    max-width: 22ch;
+    line-height: 1.35;
+    color: var(--mulberry-soft);
+  }
+  .hero-actions { margin-top: 2.4rem; display: flex; flex-wrap: wrap; gap: .8rem; }
+  .hero-media {
+    align-self: stretch;
+    margin: 6.5rem var(--gutter) 0 0;
+    border-radius: 999px 999px 0 0;
+    background-color: var(--pistachio-pale);
+    background-image: url("images/hero.jpg");
+    background-size: cover;
+    background-position: center 40%;
+  }
+
+  /* ---------- Quiz ---------- */
+  .quiz-section { padding: clamp(5rem, 10vw, 8rem) 0; background: var(--mulberry); color: var(--meringue); }
+  .quiz-shell {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: center;
+  }
+  .quiz-shell > *, .order-grid > *, .reviews-grid > *, .menu-item > * { min-width: 0; }
+  .quiz-intro h2 { font-size: var(--fs-xl); }
+  .quiz-intro p { margin-top: .8rem; max-width: 42ch; color: var(--rose); }
+
+  .quiz-stage { position: relative; margin-top: 3rem; min-height: 420px; }
+  .quiz-panel { transition: opacity .32s var(--ease), transform .32s var(--ease); }
+  .quiz-panel.is-leaving { opacity: 0; transform: translateY(-24px); }
+  .quiz-panel.is-entering { opacity: 0; transform: translateY(24px); transition: none; }
+
+  .q-progress { display: flex; align-items: center; gap: 1rem; font-size: var(--fs-sm); color: var(--rose); }
+  .q-bar { flex: 0 0 120px; height: 4px; background: rgba(243, 198, 208, .25); border-radius: 4px; overflow: hidden; }
+  .q-bar i { display: block; height: 100%; background: var(--rose); border-radius: 4px; transition: width .4s var(--ease); }
+  .q-title { font-size: clamp(2rem, 4vw, var(--fs-xl)); margin: 1rem 0 1.8rem; }
+
+  .options { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; max-width: 460px; }
+  .option {
+    width: 100%;
+    display: flex; align-items: center; gap: 1rem;
+    padding: .85rem 1rem;
+    font: 500 var(--fs-base)/1.2 var(--body);
+    color: var(--meringue);
+    background: rgba(251, 246, 248, .06);
+    border: 1.5px solid rgba(243, 198, 208, .35);
+    border-radius: 12px;
+    cursor: pointer; text-align: left;
+    transition: background-color .18s, border-color .18s;
+  }
+  .option:hover { background: rgba(251, 246, 248, .12); border-color: var(--rose); }
+  .option kbd {
+    flex: none;
+    display: grid; place-items: center;
+    width: 1.8rem; height: 1.8rem;
+    font: 600 .8rem/1 var(--body);
+    border: 1.5px solid rgba(243, 198, 208, .5);
+    border-radius: 6px;
+    color: var(--rose);
+  }
+  .option.is-picked { background: var(--rose); color: var(--mulberry); border-color: var(--rose); }
+  .option.is-picked kbd { color: var(--mulberry); border-color: var(--mulberry); }
+  .option:focus-visible { outline-color: var(--pistachio); }
+
+  .q-foot { margin-top: 1.4rem; display: flex; align-items: center; gap: 1.2rem; font-size: var(--fs-sm); color: rgba(251, 246, 248, .65); }
+  .link-btn {
+    background: none; border: 0; padding: .3rem 0; cursor: pointer;
+    font: 600 var(--fs-sm)/1 var(--body); color: var(--rose);
+    text-decoration: underline; text-underline-offset: 4px;
+  }
+  .link-btn:focus-visible { outline-color: var(--pistachio); }
+
+  /* Result */
+  .result-kicker { color: var(--rose); font-size: var(--fs-sm); }
+  .result-name { font-size: clamp(2.2rem, 4.5vw, 3.4rem); margin: .4rem 0 1rem; }
+  .result-body { display: grid; grid-template-columns: 140px 1fr; gap: 1.4rem; align-items: start; max-width: 560px; }
+  .result-body img { width: 140px; height: 170px; object-fit: cover; border-radius: 999px 999px 14px 14px; background: var(--mulberry-soft); }
+  .result-body p { color: rgba(251, 246, 248, .85); }
+  .result-facts { margin: 1rem 0 0; display: grid; grid-template-columns: auto 1fr; gap: .35rem 1.2rem; font-size: var(--fs-sm); }
+  .result-facts dt { color: var(--rose); }
+  .result-facts dd { margin: 0; font-weight: 600; }
+  .result-actions { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+  .quiz-section .btn { background: var(--rose); color: var(--mulberry); border-color: var(--rose); }
+  .quiz-section .btn:hover { background: var(--pistachio); border-color: var(--pistachio); }
+
+  /* Cake illustration */
+  .cake-figure { margin: 0; text-align: center; }
+  .cake-figure svg { width: 100%; max-width: 420px; height: auto; overflow: visible; }
+  .cake-figure figcaption { margin-top: .6rem; font-size: var(--fs-sm); color: var(--rose); min-height: 1.5em; }
+  .tier, .bloom { transform-box: fill-box; transform-origin: 50% 100%; }
+  .tier { opacity: 0; transform: translateY(-70px); transition: opacity .35s ease, transform .6s cubic-bezier(.34, 1.45, .5, 1); }
+  .tier.is-in { opacity: 1; transform: none; }
+  .bloom { transform-origin: 50% 50%; opacity: 0; transform: scale(0) rotate(-60deg); transition: opacity .3s ease, transform .8s cubic-bezier(.34, 1.56, .5, 1); }
+  .bloom.is-in { opacity: 1; transform: none; }
+  .ghost { transition: opacity .4s ease; }
+
+  /* ---------- Menu ---------- */
+  .menu-section { padding: clamp(5rem, 10vw, 8rem) 0; }
+  .section-head { max-width: 46ch; margin-bottom: 3.5rem; }
+  .section-head h2 { font-size: var(--fs-xl); }
+  .section-head p { margin-top: .8rem; color: var(--mulberry-soft); }
+
+  .menu-list {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 3rem clamp(2rem, 5vw, 5rem);
+  }
+  .menu-item { display: grid; grid-template-columns: 120px 1fr; gap: 1.4rem; align-items: start; }
+  .menu-item img {
+    width: 120px; height: 148px; object-fit: cover;
+    border-radius: 999px 999px 12px 12px;
+    background: var(--rose);
+  }
+  .menu-line { display: flex; align-items: baseline; gap: .6rem; margin-top: .6rem; }
+  .menu-line h3 { font-size: var(--fs-lg); }
+  .menu-line .leader { flex: 1; border-bottom: 2px dotted var(--rose-deep); transform: translateY(-.35em); min-width: 1.5rem; }
+  .menu-line .price { font-weight: 700; font-size: var(--fs-md); font-variant-numeric: tabular-nums; }
+  .menu-item p { margin-top: .5rem; color: var(--mulberry-soft); max-width: 40ch; }
+  .menu-item .flavour { margin-top: .6rem; font-size: var(--fs-sm); color: var(--stem); font-weight: 600; }
+  .menu-note { margin-top: 3.5rem; font-size: var(--fs-sm); color: var(--mulberry-soft); }
+
+  /* ---------- Testimonials ---------- */
+  .reviews { background: var(--rose); padding: clamp(5rem, 10vw, 8rem) 0; }
+  .reviews-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(2.5rem, 6vw, 6rem); align-items: start; }
+  .reviews h2 { font-size: var(--fs-xl); margin-bottom: 2.5rem; }
+  blockquote { margin: 0; }
+  .quote-lead p { font-family: var(--display); font-size: clamp(1.7rem, 3.2vw, 2.4rem); line-height: 1.18; }
+  .quote-side { display: grid; gap: 2.6rem; padding-top: .4rem; }
+  .quote-side blockquote { padding-left: 1.2rem; border-left: 3px solid var(--mulberry); }
+  .quote-side p { font-size: var(--fs-md); line-height: 1.4; }
+  blockquote footer { margin-top: 1rem; font-size: var(--fs-sm); color: var(--mulberry-soft); }
+  blockquote footer strong { color: var(--mulberry); display: block; font-size: 1rem; }
+
+  /* ---------- Order form ---------- */
+  .order { padding: clamp(5rem, 10vw, 8rem) 0; background: var(--pistachio-pale); }
+  .order-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(2.5rem, 6vw, 6rem); }
+  .order h2 { font-size: var(--fs-xl); }
+  .order-aside p { margin-top: .8rem; color: var(--mulberry-soft); max-width: 36ch; }
+  .order-aside dl { margin: 2.2rem 0 0; display: grid; gap: 1.1rem; }
+  .order-aside dt { font-weight: 700; }
+  .order-aside dd { margin: .1rem 0 0; color: var(--mulberry-soft); }
+
+  form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem 1.4rem; }
+  .field { display: grid; gap: .45rem; }
+  .field.full { grid-column: 1 / -1; }
+  .field label { font-weight: 600; font-size: 1rem; }
+  .field .hint { font-weight: 400; color: var(--mulberry-soft); }
+  .field input, .field textarea, .field select {
+    font: 400 var(--fs-base)/1.4 var(--body);
+    color: var(--mulberry);
+    background: var(--meringue);
+    border: 1.5px solid rgba(75, 28, 63, .25);
+    border-radius: 10px;
+    padding: .8rem .95rem;
+    width: 100%;
+    transition: border-color .18s, box-shadow .18s;
+  }
+  .field textarea { min-height: 140px; resize: vertical; }
+  .field input:focus, .field textarea:focus, .field select:focus {
+    outline: none; border-color: var(--stem); box-shadow: 0 0 0 3px rgba(62, 90, 60, .25);
+  }
+  .field.has-error input, .field.has-error textarea { border-color: #B3261E; }
+  .error { min-height: 1.1em; font-size: .85rem; color: #B3261E; font-weight: 600; }
+  .form-foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 1.2rem; }
+  .form-foot p { font-size: var(--fs-sm); color: var(--mulberry-soft); max-width: 40ch; }
+
+  .sent {
+    grid-column: 1 / -1;
+    padding: 2.2rem;
+    background: var(--meringue);
+    border-radius: 18px;
+    border: 2px solid var(--stem);
+  }
+  .sent h3 { font-size: var(--fs-lg); color: var(--stem); }
+  .sent p { margin-top: .6rem; max-width: 50ch; }
+  .sent .link-btn { color: var(--stem); margin-top: 1.2rem; font-size: 1rem; }
+
+  /* ---------- Footer ---------- */
+  .site-footer { padding: 3rem 0; background: var(--mulberry); color: var(--rose); font-size: var(--fs-sm); }
+  .site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.5rem; }
+  .site-footer .logo { color: var(--meringue); }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-media { order: -1; height: min(46vh, 440px); margin: 5rem var(--gutter) 0; }
+    .hero-text { padding: 2.5rem var(--gutter) 4rem; }
+    .nav a:not(.btn) { display: none; }
+    .quiz-shell { grid-template-columns: 1fr; }
+    .cake-figure { order: -1; }
+    .cake-figure svg { max-width: 260px; }
+    .quiz-stage { margin-top: 1.5rem; min-height: 0; }
+    .menu-list, .reviews-grid, .order-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    form { grid-template-columns: 1fr; }
+    .menu-item { grid-template-columns: 92px 1fr; gap: 1rem; }
+    .menu-item img { width: 92px; height: 116px; }
+    .result-body { grid-template-columns: 96px 1fr; }
+    .result-body img { width: 96px; height: 120px; }
+    .option kbd, .q-tip { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="#top">Sugar &amp; Bloom</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#quiz">Find your cake</a>
+      <a href="#menu">Menu</a>
+      <a href="#reviews">Reviews</a>
+      <a class="btn" href="#order">Order a cake</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <!-- Hero -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="hero-text">
+      <h1 id="hero-title"><span>Sugar</span><span>&amp; Bloom</span></h1>
+      <p class="hero-tagline">Handcrafted cakes for life's sweetest moments</p>
+      <div class="hero-actions">
+        <a class="btn" href="#quiz">Find your cake</a>
+        <a class="btn btn-ghost" href="#menu">See the menu</a>
+      </div>
+    </div>
+    <div class="hero-media" role="img" aria-label="A white layered cake topped with blackberries and lilac flowers on a mint cake stand"></div>
+  </section>
+
+  <!-- Quiz -->
+  <section class="quiz-section" id="quiz" aria-labelledby="quiz-title">
+    <div class="wrap quiz-shell">
+      <div>
+        <div class="quiz-intro">
+          <h2 id="quiz-title">Find your cake</h2>
+          <p>Answer three quick questions and we'll suggest a cake, a size and a price.</p>
+        </div>
+        <div class="quiz-stage" aria-live="polite">
+          <div class="quiz-panel" id="quizPanel"></div>
+        </div>
+      </div>
+
+      <figure class="cake-figure" aria-hidden="true">
+        <svg id="cakeSvg" viewBox="0 0 340 360" role="presentation">
+          <g class="ghost" id="ghost" fill="none" stroke="rgba(243,198,208,.35)" stroke-width="2" stroke-dasharray="6 7">
+            <rect x="50" y="232" width="240" height="70" rx="12"/>
+            <rect x="75" y="167" width="190" height="65" rx="12"/>
+            <rect x="105" y="112" width="130" height="55" rx="12"/>
+          </g>
+          <ellipse cx="170" cy="312" rx="150" ry="20" fill="#B9CFA6"/>
+          <ellipse cx="170" cy="306" rx="150" ry="18" fill="#E4EDDA"/>
+          <g id="tiers"></g>
+          <g id="bloomSlot"></g>
+        </svg>
+        <figcaption id="cakeCaption">Your cake builds as you answer.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Menu -->
+  <section class="menu-section" id="menu" aria-labelledby="menu-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="menu-title">The menu</h2>
+        <p>Six cakes we bake every week, each made to order. Prices are for a 6-inch cake that serves 8 to 10.</p>
+      </div>
+      <ul class="menu-list" id="menuList"></ul>
+      <p class="menu-note">Need it bigger, gluten-free or dairy-free? Mention it in your order and we'll quote you.</p>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="reviews" id="reviews" aria-labelledby="reviews-title">
+    <div class="wrap">
+      <h2 id="reviews-title">What people said after the last slice</h2>
+      <div class="reviews-grid">
+        <blockquote class="quote-lead">
+          <p>“I described my grandmother's garden in two sentences, and they turned it into her 80th birthday cake. She took the sugar flowers home in a jar.”</p>
+          <footer><strong>Maya Okafor</strong>Velvet Rose, for an 80th birthday</footer>
+        </blockquote>
+        <div class="quote-side">
+          <blockquote>
+            <p>“The lemon cake was gone before the speeches finished. Three guests asked where it came from.”</p>
+            <footer><strong>Daniel Reyes</strong>Lemon Sunday, for an engagement party</footer>
+          </blockquote>
+          <blockquote>
+            <p>“Ordered on Tuesday for a Friday anniversary. It arrived on time, perfectly level, and tasted even better than it looked.”</p>
+            <footer><strong>Hana and Jonas Weber</strong>Raspberry Pistachio, for their 10th anniversary</footer>
+          </blockquote>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Order form -->
+  <section class="order" id="order" aria-labelledby="order-title">
+    <div class="wrap order-grid">
+      <div class="order-aside">
+        <h2 id="order-title">Order a cake</h2>
+        <p>Tell us what you need and when. We'll reply within one working day to confirm the details and arrange payment.</p>
+        <dl>
+          <div><dt>Notice</dt><dd>At least 3 days for most cakes, 4 weeks for wedding cakes.</dd></div>
+          <div><dt>Pickup</dt><dd>14 Larkspur Lane, Tuesday to Saturday, 9am to 5pm.</dd></div>
+          <div><dt>Questions</dt><dd><a href="mailto:hello@sugarandbloom.example">hello@sugarandbloom.example</a></dd></div>
+        </dl>
+      </div>
+
+      <form id="orderForm" novalidate>
+        <div class="field">
+          <label for="f-name">Your name</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required>
+          <span class="error" id="e-name"></span>
+        </div>
+        <div class="field">
+          <label for="f-email">Email</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" required>
+          <span class="error" id="e-email"></span>
+        </div>
+        <div class="field">
+          <label for="f-phone">Phone</label>
+          <input id="f-phone" name="phone" type="tel" autocomplete="tel" required>
+          <span class="error" id="e-phone"></span>
+        </div>
+        <div class="field">
+          <label for="f-date">Date needed</label>
+          <input id="f-date" name="date" type="date" required>
+          <span class="error" id="e-date"></span>
+        </div>
+        <div class="field full">
+          <label for="f-message">Your cake <span class="hint">(flavour, size, colours, any message on top)</span></label>
+          <textarea id="f-message" name="message" required></textarea>
+          <span class="error" id="e-message"></span>
+        </div>
+        <div class="form-foot">
+          <button class="btn" type="submit">Send order request</button>
+          <p>Nothing is charged yet. We confirm every order by email first.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span class="logo">Sugar &amp; Bloom</span>
+    <span>14 Larkspur Lane. Open Tuesday to Saturday, 9am to 5pm.</span>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const img = name => `images/${name}.jpg`;
+
+  /* ---------- Data ---------- */
+  const CAKES = {
+    midnight:  { name: "Midnight Ganache", price: 58, flavour: "Chocolate",
+      desc: "Dark chocolate sponge, salted caramel, and a glossy dark ganache drip.",
+      img: "midnight-ganache", alt: "Chocolate cake with piped chocolate rosettes and a ganache drip" },
+    velvet:    { name: "Velvet Rose", price: 62, flavour: "Red velvet",
+      desc: "Classic red velvet with whipped cream cheese and a hint of rosewater.",
+      img: "velvet-rose", alt: "A slice of red velvet cake with cream cheese layers" },
+    garden:    { name: "Garden Party", price: 64, flavour: "Vanilla",
+      desc: "Vanilla bean sponge, Chantilly cream, and whichever berries are best this week.",
+      img: "garden-party", alt: "Two-tier white cake topped with strawberries and blueberries" },
+    lemon:     { name: "Lemon Sunday", price: 66, flavour: "Lemon",
+      desc: "Lemon curd between buttery layers, toasted meringue, and lemon macarons.",
+      img: "lemon-sunday", alt: "Yellow cake with a drip, macarons and meringue kisses" },
+    confetti:  { name: "Pink Confetti", price: 60, flavour: "Strawberry vanilla",
+      desc: "Strawberry milk sponge packed with sprinkles, under a pink white-chocolate drip.",
+      img: "pink-confetti", alt: "Pink drip cake with a sprinkle-filled sponge" },
+    raspberry: { name: "Raspberry Pistachio", price: 72, flavour: "Pistachio and raspberry",
+      desc: "Pistachio sponge, raspberry jam, and fresh raspberries in light mascarpone cream.",
+      img: "raspberry-pistachio", alt: "A slice of layered cake with raspberries and cream" },
+  };
+
+  const QUESTIONS = [
+    { key: "occasion", title: "What's the occasion?",
+      options: [
+        { v: "birthday", label: "Birthday" },
+        { v: "wedding", label: "Wedding" },
+        { v: "anniversary", label: "Anniversary" },
+        { v: "just", label: "Just because" },
+      ] },
+    { key: "flavour", title: "What's your flavor preference?",
+      options: [
+        { v: "chocolate", label: "Chocolate" },
+        { v: "vanilla", label: "Vanilla" },
+        { v: "redvelvet", label: "Red Velvet" },
+        { v: "lemon", label: "Lemon" },
+        { v: "surprise", label: "Surprise me" },
+      ] },
+    { key: "budget", title: "What's your budget?",
+      options: [
+        { v: "u50", label: "Under $50" },
+        { v: "50-100", label: "$50–$100" },
+        { v: "100-200", label: "$100–$200" },
+        { v: "200+", label: "$200+" },
+      ] },
+  ];
+
+  const FLAVOUR_TO_CAKE = { chocolate: "midnight", vanilla: "garden", redvelvet: "velvet", lemon: "lemon" };
+  const SURPRISE_BY_OCCASION = { birthday: "confetti", wedding: "garden", anniversary: "raspberry", just: "lemon" };
+
+  const SIZES = {
+    "u50":     { size: "4-inch mini cake", serves: "2 to 4", price: () => 42 },
+    "50-100":  { size: "6-inch cake", serves: "8 to 10", price: b => b },
+    "100-200": { size: "8-inch double-height cake", serves: "16 to 20", price: b => Math.round(b * 1.9) },
+    "200+":    { size: "Three tiers (6, 8 and 10 inch)", serves: "50 to 60", price: b => Math.round(b * 3.6) },
+  };
+
+  const OCCASION_NOTES = {
+    birthday: "We'll pipe a name and age on top if you tell us what to write.",
+    wedding: "We can finish it with fresh flowers to match your bouquet.",
+    anniversary: "We'll finish it with sugared rose petals and a short message.",
+    just: "Good choice. Cakes need no reason.",
+  };
+
+  /* Illustration colours */
+  const OCCASION_ICING = { birthday: "#F3C6D0", wedding: "#FFFFFF", anniversary: "#E7A3B4", just: "#B9CFA6" };
+  const FLAVOUR_SPONGE = { chocolate: "#5A2E22", vanilla: "#F7E7C6", redvelvet: "#9E2235", lemon: "#F2D46B", surprise: "#F3C6D0" };
+  const BUDGET_WIDTH = { "u50": 96, "50-100": 120, "100-200": 145, "200+": 170 };
+
+  /* ---------- Menu ---------- */
+  const menuList = document.getElementById("menuList");
+  menuList.innerHTML = Object.values(CAKES).map(c => `
+    <li class="menu-item">
+      <img src="${img(c.img)}" alt="${c.alt}" width="120" height="148" loading="lazy">
+      <div>
+        <div class="menu-line"><h3>${c.name}</h3><span class="leader" aria-hidden="true"></span><span class="price">$${c.price}</span></div>
+        <p>${c.desc}</p>
+        <p class="flavour">${c.flavour}</p>
+      </div>
+    </li>`).join("");
+
+  /* ---------- Quiz ---------- */
+  const panel = document.getElementById("quizPanel");
+  const tiersG = document.getElementById("tiers");
+  const bloomSlot = document.getElementById("bloomSlot");
+  const ghost = document.getElementById("ghost");
+  const caption = document.getElementById("cakeCaption");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const SVGNS = "http://www.w3.org/2000/svg";
+
+  const answers = {};
+  let step = 0;
+  let busy = false;
+
+  function swap(render) {
+    if (reduceMotion || !panel.firstChild) { render(); return; }
+    busy = true;
+    panel.classList.add("is-leaving");
+    setTimeout(() => {
+      render();
+      panel.classList.remove("is-leaving");
+      panel.classList.add("is-entering");
+      void panel.offsetWidth; // restart transition
+      panel.classList.remove("is-entering");
+      busy = false;
+    }, 320);
+  }
+
+  function renderQuestion() {
+    const q = QUESTIONS[step];
+    const letters = "ABCDE";
+    panel.innerHTML = `
+      <div class="q-progress">
+        <span>Question ${step + 1} of ${QUESTIONS.length}</span>
+        <span class="q-bar"><i style="width:${(step / QUESTIONS.length) * 100}%"></i></span>
+      </div>
+      <h3 class="q-title" id="qTitle" tabindex="-1">${q.title}</h3>
+      <ul class="options" role="list" aria-labelledby="qTitle">
+        ${q.options.map((o, i) => `
+          <li><button type="button" class="option${answers[q.key] === o.v ? " is-picked" : ""}" data-v="${o.v}">
+            <kbd>${letters[i]}</kbd><span>${o.label}</span>
+          </button></li>`).join("")}
+      </ul>
+      <div class="q-foot">
+        ${step > 0 ? `<button type="button" class="link-btn" data-action="back">Previous question</button>` : ""}
+        <span class="q-tip">Tip: press ${letters.slice(0, q.options.length).split("").join(", ")} on your keyboard.</span>
+      </div>`;
+    requestAnimationFrame(() => {
+      const bar = panel.querySelector(".q-bar i");
+      if (bar) bar.style.width = `${((step) / QUESTIONS.length) * 100}%`;
+    });
+  }
+
+  function choose(value, btn) {
+    if (busy) return;
+    const q = QUESTIONS[step];
+    answers[q.key] = value;
+    panel.querySelectorAll(".option").forEach(b => b.classList.toggle("is-picked", b === btn));
+    const bar = panel.querySelector(".q-bar i");
+    if (bar) bar.style.width = `${((step + 1) / QUESTIONS.length) * 100}%`;
+    drawCake();
+    busy = true;
+    setTimeout(() => {
+      busy = false;
+      step += 1;
+      swap(step < QUESTIONS.length ? renderQuestion : renderResult);
+      focusTitleSoon();
+    }, reduceMotion ? 0 : 260);
+  }
+
+  function focusTitleSoon() {
+    setTimeout(() => {
+      const t = panel.querySelector("#qTitle, .result-name");
+      if (t) t.focus({ preventScroll: true });
+    }, reduceMotion ? 0 : 360);
+  }
+
+  function recommend() {
+    const key = answers.flavour === "surprise"
+      ? SURPRISE_BY_OCCASION[answers.occasion]
+      : FLAVOUR_TO_CAKE[answers.flavour];
+    const cake = CAKES[key];
+    const size = SIZES[answers.budget];
+    let note = OCCASION_NOTES[answers.occasion];
+    if (answers.occasion === "wedding" && answers.budget === "u50") {
+      note = "A mini makes a lovely cutting cake for the two of you. For guests, ask us about a sheet cake.";
+    }
+    return { cake, size, price: size.price(cake.price), note };
+  }
+
+  function renderResult() {
+    const r = recommend();
+    panel.innerHTML = `
+      <p class="result-kicker">Your cake</p>
+      <h3 class="result-name" tabindex="-1">${r.cake.name}</h3>
+      <div class="result-body">
+        <img src="${img(r.cake.img)}" alt="${r.cake.alt}">
+        <div>
+          <p>${r.cake.desc}</p>
+          <dl class="result-facts">
+            <dt>Size</dt><dd>${r.size.size}</dd>
+            <dt>Serves</dt><dd>${r.size.serves}</dd>
+            <dt>Estimate</dt><dd>$${r.price}</dd>
+          </dl>
+          <p style="margin-top:1rem">${r.note}</p>
+        </div>
+      </div>
+      <div class="result-actions">
+        <button type="button" class="btn" data-action="order">Order this cake</button>
+        <button type="button" class="link-btn" data-action="restart">Start again</button>
+      </div>`;
+    caption.textContent = `${r.cake.name}, in bloom.`;
+    addBloom();
+  }
+
+  panel.addEventListener("click", e => {
+    const opt = e.target.closest(".option");
+    if (opt) { choose(opt.dataset.v, opt); return; }
+    const action = e.target.closest("[data-action]")?.dataset.action;
+    if (action === "back" && !busy) {
+      step -= 1;
+      delete answers[QUESTIONS[step].key];
+      drawCake();
+      swap(renderQuestion);
+      focusTitleSoon();
+    }
+    if (action === "restart") {
+      Object.keys(answers).forEach(k => delete answers[k]);
+      step = 0;
+      drawCake();
+      swap(renderQuestion);
+      focusTitleSoon();
+    }
+    if (action === "order") prefillOrder();
+  });
+
+  document.addEventListener("keydown", e => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const tag = document.activeElement?.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+    if (step >= QUESTIONS.length) return;
+    const rect = document.getElementById("quiz").getBoundingClientRect();
+    if (rect.bottom < 120 || rect.top > window.innerHeight - 120) return;
+    const i = "abcde".indexOf(e.key.toLowerCase());
+    const buttons = panel.querySelectorAll(".option");
+    if (i >= 0 && buttons[i]) { e.preventDefault(); choose(buttons[i].dataset.v, buttons[i]); }
+  });
+
+  /* ---------- Cake drawing ---------- */
+  function el(tag, attrs) {
+    const n = document.createElementNS(SVGNS, tag);
+    for (const k in attrs) n.setAttribute(k, attrs[k]);
+    return n;
+  }
+
+  function makeTier({ id, cx, y, w, h, sponge, icing, sprinkles }) {
+    const g = el("g", { class: "tier", "data-id": id });
+    const x = cx - w / 2;
+    g.appendChild(el("rect", { x, y, width: w, height: h, rx: 12, fill: sponge }));
+    // icing cap with drips
+    g.appendChild(el("rect", { x: x - 2, y: y - 4, width: w + 4, height: 16, rx: 8, fill: icing }));
+    const drips = Math.max(4, Math.round(w / 26));
+    for (let i = 0; i < drips; i++) {
+      const dx = x + 12 + (i * (w - 24)) / (drips - 1);
+      const len = 10 + ((i * 7) % 3) * 6;
+      g.appendChild(el("rect", { x: dx - 5, y: y + 4, width: 10, height: len, rx: 5, fill: icing }));
+    }
+    if (sprinkles) {
+      const cols = ["#4B1C3F", "#B9CFA6", "#FFFFFF", "#D9809A"];
+      for (let i = 0; i < 14; i++) {
+        g.appendChild(el("rect", {
+          x: x + 14 + ((i * 37) % (w - 28)), y: y + 26 + ((i * 13) % (h - 32)),
+          width: 7, height: 2.6, rx: 1.3, fill: cols[i % 4],
+          transform: `rotate(${(i * 47) % 180} ${x + 17 + ((i * 37) % (w - 28))} ${y + 27 + ((i * 13) % (h - 32))})`,
+        }));
+      }
+    }
+    // soft highlight
+    g.appendChild(el("rect", { x: x + 8, y: y + 20, width: 6, height: h - 30, rx: 3, fill: "rgba(255,255,255,.25)" }));
+    return g;
+  }
+
+  function placeTier(spec) {
+    const existing = tiersG.querySelector(`[data-id="${spec.id}"]`);
+    const sig = JSON.stringify(spec);
+    if (existing && existing.dataset.sig === sig) return;
+    const g = makeTier(spec);
+    g.dataset.sig = sig;
+    if (existing) { existing.replaceWith(g); g.classList.add("is-in"); return; }
+    tiersG.appendChild(g);
+    requestAnimationFrame(() => requestAnimationFrame(() => g.classList.add("is-in")));
+  }
+
+  function removeTier(id) { tiersG.querySelector(`[data-id="${id}"]`)?.remove(); }
+
+  function drawCake() {
+    bloomSlot.innerHTML = "";
+    const any = Object.keys(answers).length > 0;
+    ghost.style.opacity = any ? "0.5" : "1";
+
+    if (answers.occasion) {
+      placeTier({ id: "base", cx: 170, y: 232, w: 240, h: 70, sponge: OCCASION_ICING[answers.occasion],
+        icing: answers.occasion === "wedding" ? "#F3C6D0" : "#FFFFFF" });
+    } else removeTier("base");
+
+    if (answers.flavour) {
+      placeTier({ id: "mid", cx: 170, y: 167, w: 190, h: 65, sponge: FLAVOUR_SPONGE[answers.flavour],
+        icing: answers.flavour === "chocolate" ? "#3A1A14" : "#FFFFFF", sprinkles: answers.flavour === "surprise" });
+    } else removeTier("mid");
+
+    if (answers.budget) {
+      placeTier({ id: "top", cx: 170, y: 112, w: BUDGET_WIDTH[answers.budget], h: 55, sponge: "#FFFFFF", icing: "#D9809A" });
+    } else removeTier("top");
+
+    const labels = [];
+    if (answers.occasion) labels.push(QUESTIONS[0].options.find(o => o.v === answers.occasion).label);
+    if (answers.flavour) labels.push(QUESTIONS[1].options.find(o => o.v === answers.flavour).label.toLowerCase());
+    if (answers.budget) labels.push(QUESTIONS[2].options.find(o => o.v === answers.budget).label);
+    caption.textContent = labels.length ? labels.join(", ") : "Your cake builds as you answer.";
+  }
+
+  function addBloom() {
+    bloomSlot.innerHTML = "";
+    const g = el("g", { class: "bloom" });
+    const cx = 170, cy = 92;
+    // leaves
+    g.appendChild(el("ellipse", { cx: cx - 22, cy: cy + 14, rx: 18, ry: 7, fill: "#3E5A3C", transform: `rotate(-25 ${cx - 22} ${cy + 14})` }));
+    g.appendChild(el("ellipse", { cx: cx + 22, cy: cy + 14, rx: 18, ry: 7, fill: "#3E5A3C", transform: `rotate(25 ${cx + 22} ${cy + 14})` }));
+    for (let i = 0; i < 6; i++) {
+      g.appendChild(el("ellipse", { cx, cy: cy - 14, rx: 10, ry: 16, fill: i % 2 ? "#F3C6D0" : "#D9809A",
+        transform: `rotate(${i * 60} ${cx} ${cy})` }));
+    }
+    g.appendChild(el("circle", { cx, cy, r: 8, fill: "#F2D46B" }));
+    bloomSlot.appendChild(g);
+    requestAnimationFrame(() => requestAnimationFrame(() => g.classList.add("is-in")));
+  }
+
+  renderQuestion();
+
+  /* ---------- Order form ---------- */
+  const form = document.getElementById("orderForm");
+  const dateInput = document.getElementById("f-date");
+  const minDate = new Date();
+  minDate.setDate(minDate.getDate() + 3);
+  const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  dateInput.min = iso(minDate);
+
+  function prefillOrder() {
+    const r = recommend();
+    const msg = document.getElementById("f-message");
+    const occasion = QUESTIONS[0].options.find(o => o.v === answers.occasion).label.toLowerCase();
+    msg.value = `I'd like the ${r.cake.name} (${r.size.size}, serves ${r.size.serves}, estimate $${r.price}) for a ${occasion}.\n\n`;
+    document.getElementById("order").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+    setTimeout(() => document.getElementById("f-name").focus({ preventScroll: true }), reduceMotion ? 0 : 600);
+  }
+
+  const rules = {
+    name: v => v.trim() ? "" : "Enter your name.",
+    email: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) ? "" : "Enter an email address like name@example.com.",
+    phone: v => v.replace(/\D/g, "").length >= 7 ? "" : "Enter a phone number we can call, with at least 7 digits.",
+    date: v => !v ? "Choose the date you need the cake."
+      : v < dateInput.min ? "We need at least 3 days' notice. Choose a later date." : "",
+    message: v => v.trim().length >= 10 ? "" : "Tell us a little about the cake you'd like.",
+  };
+
+  function check(name) {
+    const input = form.elements[name];
+    const msg = rules[name](input.value);
+    document.getElementById(`e-${name}`).textContent = msg;
+    input.closest(".field").classList.toggle("has-error", !!msg);
+    input.setAttribute("aria-invalid", msg ? "true" : "false");
+    input.setAttribute("aria-describedby", `e-${name}`);
+    return !msg;
+  }
+
+  Object.keys(rules).forEach(name => {
+    form.elements[name].addEventListener("blur", () => { if (form.elements[name].value) check(name); });
+    form.elements[name].addEventListener("input", () => {
+      if (form.elements[name].closest(".field").classList.contains("has-error")) check(name);
+    });
+  });
+
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const bad = Object.keys(rules).filter(n => !check(n));
+    if (bad.length) { form.elements[bad[0]].focus(); return; }
+    const name = form.elements.name.value.trim().split(" ")[0];
+    const date = new Date(form.elements.date.value + "T12:00:00")
+      .toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" });
+    form.innerHTML = `
+      <div class="sent" role="status" tabindex="-1">
+        <h3>Order request sent</h3>
+        <p>Thanks, ${escapeHtml(name)}. We've got your request for ${escapeHtml(date)} and will email you within one working day to confirm the details and arrange payment.</p>
+        <button type="button" class="link-btn" id="anotherOrder">Send another order request</button>
+      </div>`;
+    form.querySelector(".sent").focus();
+    form.querySelector("#anotherOrder").addEventListener("click", () => window.location.reload());
+  });
+
+  function escapeHtml(s) {
+    return s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+})();
+</script>
+</body>
+</html>
